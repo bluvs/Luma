@@ -1,0 +1,17 @@
+[package]
+name = "luma-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "luma_engine"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+luma-shared = { path = "../shared" }
+serde_json.workspace = true
+windows.workspace = true
+windows-core.workspace = true
