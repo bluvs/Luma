@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #040406;
+  color: #f4f4f5;
+  overflow: hidden;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Animated White Fluted-Light App Background */
+@keyframes luma-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-12%, -10%, 0) rotate(-26deg) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, 12%, 0) rotate(-20deg) scale(1.1);
+  }
+}
+
+@keyframes luma-drift-b {
+  0%,
+  100% {
+    transform: translate3d(14%, 8%, 0) rotate(-24deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-14%, -8%, 0) rotate(-30deg) scale(0.96);
+  }
+}
+
+.luma-fluted-bg {
+  background-color: #040406;
+}
+
+.luma-blob-a {
+  background: radial-gradient(
+    ellipse 46% 72% at 50% 50%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.12) 26%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 74%
+  );
+  will-change: transform;
+  animation: luma-drift-a 20s ease-in-out infinite;
+}
+
+.luma-blob-b {
+  background: radial-gradient(
+    ellipse 44% 68% at 50% 50%,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.09) 28%,
+    rgba(255, 255, 255, 0.03) 52%,
+    transparent 74%
+  );
+  will-change: transform;
+  animation: luma-drift-b 26s ease-in-out infinite;
+}
+
+.luma-bg-paused .luma-blob-a,
+.luma-bg-paused .luma-blob-b,
+.luma-bg-paused .luma-card-blob-a,
+.luma-bg-paused .luma-card-blob-b {
+  animation-play-state: paused;
+}
+
+/* Translucent vertical fluted glass ribs over drifting white light */
+.luma-fluted-ribs {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(4, 4, 6, 0.92) 0px,
+    rgba(4, 4, 6, 0.4) 1px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(4, 4, 6, 0.92) 4px
+  );
+}
+
+/* Animated Fluted Light Card Thumbnail */
+@keyframes luma-card-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-12%, -6%, 0) rotate(-26deg);
+  }
+  50% {
+    transform: translate3d(12%, 6%, 0) rotate(-22deg);
+  }
+}
+
+@keyframes luma-card-drift-b {
+  0%,
+  100% {
+    transform: translate3d(10%, 6%, 0) rotate(-24deg);
+  }
+  50% {
+    transform: translate3d(-10%, -6%, 0) rotate(-28deg);
+  }
+}
+
+.luma-card-blob-a {
+  will-change: transform;
+  animation: luma-card-drift-a 12s ease-in-out infinite;
+}
+
+.luma-card-blob-b {
+  will-change: transform;
+  animation: luma-card-drift-b 15s ease-in-out infinite;
+}
+
+/* Liquid Glass Dock & Surfaces (keep backdrop-filter only on dock & drawer to lower GPU RAM) */
+.liquid-glass-dock {
+  background: rgba(18, 18, 22, 0.55);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-glass-surface {
+  background: rgba(20, 20, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.liquid-glass-drawer {
+  background: rgba(16, 16, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+/* Monochrome Liquid Glass range slider */
+input[type="range"].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  cursor: pointer;
+  border: 2px solid #121216;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Custom Hue Slider for ColorPicker */
+input[type="range"].luma-hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  );
+  outline: none;
+}
+
+input[type="range"].luma-hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Sliding Liquid Glass active dock indicator */
+.luma-nav-indicator {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Pure compositor-only view transition on tab switch (zero blur allocations) */
+@keyframes luma-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luma-view-enter {
+  animation: luma-view-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luma-view-enter {
+    animation: none;
+  }
+  .luma-nav-indicator {
+    transition: none;
+  }
+  .luma-blob-a,
+  .luma-blob-b,
+  .luma-card-blob-a,
+  .luma-card-blob-b {
+    animation: none;
+  }
+}
